@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Sayfa yalnızca kendi dosyalarını çalıştırabilir, dışarıya veri gönderemez -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="icon.svg">
+  <title>Rubik Çözücü</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Rubik Çözücü</h1>
+    <p>Küpünün altı yüzünü tara, renkleri kontrol et, hamleleri sırayla uygula.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="b1">
+      <h2 id="b1">Yüzleri tara</h2>
+      <div id="yuzSecici" class="yuz-secici"></div>
+      <p id="yonerge" class="yonerge"></p>
+
+      <div class="sahne" id="sahne">
+        <canvas id="tuval" width="480" height="480"></canvas>
+        <div class="kilavuz" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <p id="sahneBos">Kamerayı aç veya bu yüzün fotoğrafını yükle</p>
+      </div>
+
+      <label id="zoomSatiri" class="zoom" hidden>
+        Yakınlık
+        <input type="range" id="zoom" min="0.4" max="4" step="0.02" value="1">
+      </label>
+      <div class="dugmeler">
+        <button id="kameraBtn">Kamerayı aç</button>
+        <button id="fotoBtn">Fotoğraf yükle</button>
+        <input type="file" id="foto" accept="image/*" hidden>
+        <button id="yakalaBtn" class="ana" disabled>Bu yüzü kaydet</button>
+      </div>
+      <p id="taramaMesaj" class="mesaj" role="status"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="b2">
+      <h2 id="b2">Renkleri kontrol et</h2>
+      <p class="yonerge">Yanlış okunan kare varsa önce doğru rengi seç, sonra kareye tıkla. <b>?</b> işaretli karelerde okuma şüpheli.</p>
+      <div id="palet" class="palet" role="group" aria-label="Renk seç"></div>
+      <div id="kup"></div>
+      <div class="dugmeler">
+        <button id="cozBtn" class="ana" disabled>Çöz</button>
+        <button id="ornekBtn">Örnek küp dene</button>
+        <button id="sifirlaBtn">Sıfırla</button>
+      </div>
+      <p id="kontrolMesaj" class="mesaj" role="status"></p>
+      <button id="yonDuzeltBtn" hidden>Yüz yönlerini düzelt</button>
+    </section>
+
+    <section class="panel genis" id="cozum" aria-labelledby="b3" hidden>
+      <h2 id="b3">Çözümü uygula</h2>
+      <p class="yonerge">Küpü <b>beyaz merkez üstte, yeşil merkez sana bakacak</b> şekilde tut ve çözüm bitene kadar bu tutuşu değiştirme.</p>
+      <div class="cozum-duzen">
+        <div id="sahne3d" class="sahne3d"></div>
+        <div>
+          <p id="sayac" class="sayac"></p>
+          <p id="hamleAdi" class="hamle-adi"></p>
+          <p id="hamleAciklama" class="hamle-aciklama"></p>
+          <div class="dugmeler">
+            <button id="geriBtn">Geri</button>
+            <button id="ileriBtn" class="ana">İleri</button>
+            <button id="oynatBtn">Oynat</button>
+          </div>
+          <ol id="hamleler" class="hamleler"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="lib/cube.js"></script>
+  <script src="lib/solve.js"></script>
+  <script src="lib/three.min.js"></script>
+  <script src="js/kup.js"></script>
+  <script src="js/renk.js"></script>
+  <script src="js/tarama.js"></script>
+  <script src="js/cozucu.js"></script>
+  <script src="js/kup3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
